@@ -1,0 +1,1 @@
+Isi dengan struktur database: tabel, relasi, tipe data, constraint, dan sebagainya

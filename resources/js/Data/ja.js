@@ -7,15 +7,19 @@ export default {
     meta: {
         title: 'OJIC | Osaka Japan Indonesia Community',
         description:
-            '大阪で新しい仲間に出会いませんか。OJICは言葉や地域文化を通じて、日本とインドネシアの人々をつなぐコミュニティです。',
+            '大阪で新しい仲間に出会いませんか。OJICは日本、インドネシア、東南アジアの人々を言葉や地域文化を通じてつなぐコミュニティです。',
     },
     nav: {
         about: 'OJICについて',
-        benefits: '参加する理由',
+        benefits: '活動内容',
         stories: '活動の様子',
         events: '交流会',
+        community: 'コミュニティ',
         faq: 'よくある質問',
-        join: '参加する',
+        login: 'Login',
+        register: 'Register',
+        menu: 'メニュー',
+        closeMenu: 'メニューを閉じる',
         language: '言語を選択',
         mainLabel: 'メインナビゲーション',
         moreLabel: 'その他のナビゲーション',
@@ -30,42 +34,27 @@ export default {
         after: '',
         description:
             '大阪で日本人とインドネシア人が、言葉や街の発見をきっかけにつながるコミュニティです。',
+        eventsCta: '交流会に参加',
         prompt: 'どんな出会いから始めてみたいですか？',
-        communityNote: '大阪に根ざし、誰にでも開かれた場所。',
-        secondary: 'OJICについて',
-        location: '大阪・なんば · 日本',
-        photoKicker: 'ここから始まる、あなたの大阪の物語',
         experienceAnnouncement: '選択中',
         experiences: [
             {
                 label: 'お茶を囲んで話す',
-                title: 'まずは、ひとことから。',
                 description:
                     '日本語・インドネシア語・英語で気軽に会話。流暢でなくても大丈夫です。',
-                action: '語学交流会',
-                href: '#events',
                 imageAlt: 'リラックスして会話を楽しむ友人たち',
-                imageCaption: 'どの言葉にも、席があります。',
             },
             {
                 label: '食から街を知る',
-                title: '大阪の味から、出会いへ。',
                 description:
                     '大阪の味を楽しみながら、街のおすすめにある物語に触れてみましょう。',
-                action: '食と文化',
-                href: '#stories',
                 imageAlt: '散策したくなる日本の街並み',
-                imageCaption: '街に馴染む近道は、一緒に食卓を囲むこと。',
             },
             {
                 label: '大阪を歩く',
-                title: 'ガイドブックの先にある大阪へ。',
                 description:
                     '新しい友人と路地やお祭り、お気に入りのお店を見つけましょう。',
-                action: 'OJICについて',
-                href: '#about',
                 imageAlt: '夜に明るく輝く日本の街',
-                imageCaption: '街の小さな発見も、仲間とならもっと楽しい。',
             },
         ],
     },
@@ -73,12 +62,36 @@ export default {
         eyebrow: '私たちのホームは大阪',
         title: '大阪の日常に、つながりを。',
         description:
-            'OJICは「Osaka Japan Indonesia Community」の略称です。大阪に住む・訪れるインドネシアの方、インドネシアに関心のある日本の方、そして関西で新しい居場所を見つけたい方をつなぎます。',
+            'OJICは「Osaka Japan Indonesia Community」の略称です。大阪に住む・訪れるインドネシアの方、インドネシアに関心のある日本の方、東南アジアの友人、そして関西で新しい居場所を見つけたい方をつなぎます。',
         secondary:
             '最初の「こんにちは」から、一緒に囲むたこ焼きまで。地域に根ざした、気軽であたたかな交流を大切にしています。',
+        missionLabel: '私たちの使命',
+        mission:
+            '大阪での日常や共通の関心、友情を通じて、文化交流の最初の一歩をつくります。',
+        visionLabel: '私たちのビジョン',
+        vision:
+            '日本、インドネシア、東南アジアの人々が、ともに居場所を感じられる大阪を目指します。',
+        valuesHeading: '大切にしていること',
+        values: [
+            {
+                title: '調和 · 和',
+                description:
+                    '言葉や背景の違いを越えて、誰もが安心できるコミュニティをつくります。',
+            },
+            {
+                title: '好奇心を分かち合う',
+                description:
+                    'お互いを尊重し、楽しみながら新しい視点を学びます。',
+            },
+            {
+                title: '大阪に根ざす',
+                description:
+                    '地域の場所や日常のひとときから、長く続くつながりが始まります。',
+            },
+        ],
         note: '地域に根ざし、誰にでも開かれた場所。',
         imageAlt: '食事を囲んで集まる友人たち',
-        imageCaption: '友人・食・大阪の日常',
+        imageCaption: 'イメージ写真 · 友人・食・大阪',
         stamp: '大阪',
         stampSub: 'おおきに!',
     },
@@ -118,13 +131,31 @@ export default {
                 description:
                     '一緒に街を歩き、記念日を祝い、文化を越えて応援し合える仲間が見つかります。',
             },
+            {
+                number: '04',
+                title: 'お互いの文化を知る',
+                description:
+                    'それぞれの文化を彩る習慣や視点、日々の小さな発見に触れられます。',
+            },
+            {
+                number: '05',
+                title: '地域の暮らしを楽しむ',
+                description:
+                    'お気に入りの場所や季節のお祭り、関西の新しい一面を一緒に見つけましょう。',
+            },
+            {
+                number: '06',
+                title: '支え合える仲間をつくる',
+                description:
+                    '情報や励ましを分かち合い、あたたかく迎えてくれる仲間に出会えます。',
+            },
         ],
     },
     gallery: {
         eyebrow: '大阪で生まれる小さな思い出',
         title: '「行きましょう！」から始まる一日。',
         description:
-            '語学テーブル、街歩き、食卓を囲む時間。その間に生まれる会話をご紹介します。',
+            '掲載写真はプレビュー用のイメージです。OJICの活動写真ではありません。公開前に、許可を得たコミュニティ写真へ差し替えてください。',
         items: [
             { alt: '交流会を楽しむ友人たち', label: 'コミュニティの夜' },
             { alt: '散策したくなる日本の街並み', label: '関西の街歩き' },
@@ -162,7 +193,7 @@ export default {
         title: '大阪のどこかで、お会いしましょう。',
         description:
             'レイアウト確認用の交流会サンプルです。詳細や参加登録はまだ利用できません。',
-        details: '交流会の詳細',
+        preview: 'イベント例 · 参加受付前',
         items: [
             {
                 month: '12月',
@@ -188,7 +219,7 @@ export default {
         eyebrow: 'OJICを支える人たち',
         title: '地域の仲間が、仲間を迎える。',
         description:
-            '掲載しているのはサンプルプロフィールです。日本とインドネシア、それぞれの視点を持つチームです。',
+            'サンプルプロフィールとイメージ写真を掲載しています。確認済みのチーム情報と許可を得た写真へ差し替えてください。',
         members: [
             { name: 'Aiko Tanaka', role: '大阪コミュニティ担当' },
             { name: 'Rizky Pratama', role: 'インドネシアコミュニティ' },

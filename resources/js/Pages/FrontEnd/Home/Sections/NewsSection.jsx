@@ -22,7 +22,13 @@ export default function NewsSection() {
                 <div className="news-grid">
                     {copy.news.items.map((item, index) => (
                         <RevealCard className="news-card" key={item.title}>
-                            <img alt="" loading="lazy" src={storyImages[index]} />
+                            <img
+                                alt=""
+                                height="640"
+                                loading="lazy"
+                                src={storyImages[index]}
+                                width="1000"
+                            />
                             <div className="news-content">
                                 <div className="news-meta">
                                     <span>{item.category}</span>
@@ -30,10 +36,6 @@ export default function NewsSection() {
                                 </div>
                                 <h3>{item.title}</h3>
                                 <p>{item.description}</p>
-                                <a className="text-link" href="#news">
-                                    {copy.news.readMore}
-                                    <span aria-hidden="true">↗</span>
-                                </a>
                             </div>
                         </RevealCard>
                     ))}

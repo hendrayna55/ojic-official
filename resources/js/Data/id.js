@@ -7,15 +7,19 @@ export default {
     meta: {
         title: 'OJIC | Osaka Japan Indonesia Community',
         description:
-            'Temukan temanmu di Osaka. OJIC mempertemukan warga Jepang dan Indonesia melalui bahasa, budaya lokal, dan pertemanan.',
+            'Temukan temanmu di Osaka. OJIC menyambut warga Jepang, Indonesia, dan Asia Tenggara melalui bahasa, budaya lokal, dan pertemanan.',
     },
     nav: {
         about: 'Tentang OJIC',
-        benefits: 'Manfaat',
+        benefits: 'Kegiatan',
         stories: 'Momen',
-        events: 'Temu komunitas',
+        events: 'Acara',
+        community: 'Komunitas',
         faq: 'FAQ',
-        join: 'Sapa kami',
+        login: 'Login',
+        register: 'Register',
+        menu: 'Menu',
+        closeMenu: 'Tutup menu',
         language: 'Pilih bahasa',
         mainLabel: 'Navigasi utama',
         moreLabel: 'Navigasi lainnya',
@@ -30,42 +34,27 @@ export default {
         after: '',
         description:
             'Temui tetangga Jepang dan Indonesia di Osaka lewat bahasa, tips lokal, dan pertemanan.',
+        eventsCta: 'Ikuti Event',
         prompt: 'Temu komunitas seperti apa yang menarik bagimu?',
-        communityNote: 'Berakar di Osaka. Terbuka untuk semua.',
-        secondary: 'Apa itu OJIC?',
-        location: 'Namba, Osaka · Jepang',
-        photoKicker: 'Bayangkan kisah Osakamu di sini',
         experienceAnnouncement: 'Pilihan',
         experiences: [
             {
                 label: 'Ngobrol santai',
-                title: 'Mulai dari sapaan.',
                 description:
                     'Latihan bahasa Jepang, Indonesia, atau Inggris—tak harus fasih.',
-                action: 'Temu bahasa',
-                href: '#events',
                 imageAlt: 'Teman-teman berbincang santai bersama',
-                imageCaption: 'Selalu ada tempat untuk setiap bahasa.',
             },
             {
                 label: 'Cicipi kuliner',
-                title: 'Kenali Osaka lewat rasa.',
                 description:
                     'Cicipi favorit lokal dan dengar cerita di balik rekomendasinya.',
-                action: 'Kuliner & cerita',
-                href: '#stories',
                 imageAlt: 'Suasana lingkungan Jepang yang menarik untuk dijelajahi',
-                imageCaption: 'Cara tercepat merasa akrab? Berbagi meja.',
             },
             {
                 label: 'Jelajah Osaka',
-                title: 'Temukan Osaka bersama.',
                 description:
                     'Jelajahi gang, festival, atau toko favorit bersama teman baru.',
-                action: 'Kenali OJIC',
-                href: '#about',
                 imageAlt: 'Suasana kota Jepang yang terang pada malam hari',
-                imageCaption: 'Sudut kecil kota lebih seru ditemukan bersama.',
             },
         ],
     },
@@ -73,12 +62,36 @@ export default {
         eyebrow: 'Rumah kami adalah Osaka',
         title: 'Sedikit Osaka. Banyak koneksi.',
         description:
-            'OJIC adalah singkatan dari Osaka Japan Indonesia Community. Kami mempertemukan orang Indonesia yang tinggal atau berkunjung ke Osaka, warga Jepang yang ingin mengenal Indonesia, dan siapa pun yang ingin merasa lebih nyaman di Kansai.',
+            'OJIC adalah singkatan dari Osaka Japan Indonesia Community. Kami mempertemukan orang Indonesia yang tinggal atau berkunjung ke Osaka, warga Jepang yang ingin mengenal Indonesia, teman-teman Asia Tenggara, dan siapa pun yang ingin merasa lebih nyaman di Kansai.',
         secondary:
             'Dari konnichiwa pertama sampai sepiring takoyaki bersama, komunitas kami membuat pertemanan lintas budaya terasa akrab, lokal, dan terbuka.',
+        missionLabel: 'Misi kami',
+        mission:
+            'Memudahkan pertukaran budaya dimulai dari keseharian, minat bersama, dan pertemanan di Osaka.',
+        visionLabel: 'Visi kami',
+        vision:
+            'Osaka tempat warga Jepang, Indonesia, dan Asia Tenggara sama-sama merasa memiliki ruang untuk bertumbuh.',
+        valuesHeading: 'Semangat yang kami bagi',
+        values: [
+            {
+                title: 'Harmoni · 和',
+                description:
+                    'Perbedaan bahasa dan latar belakang menyatu dalam komunitas yang ramah.',
+            },
+            {
+                title: 'Terus ingin tahu',
+                description:
+                    'Kita belajar satu sama lain dengan terbuka, saling menghormati, dan gembira.',
+            },
+            {
+                title: 'Berakar di Osaka',
+                description:
+                    'Tempat lokal dan momen sehari-hari menjadi awal koneksi yang bermakna.',
+            },
+        ],
         note: 'Berakar lokal. Terbuka untuk semua.',
         imageAlt: 'Teman-teman berkumpul dan berbagi makanan',
-        imageCaption: 'Teman, makanan & keseharian Osaka',
+        imageCaption: 'Foto ilustrasi · teman, makanan & Osaka',
         stamp: 'Osaka',
         stampSub: 'おおきに!',
     },
@@ -118,13 +131,31 @@ export default {
                 description:
                     'Temui teman untuk menjelajahi kota, merayakan momen bersama, dan saling mendukung lintas budaya.',
             },
+            {
+                number: '04',
+                title: 'Saling memahami budaya',
+                description:
+                    'Kenali tradisi, sudut pandang, dan hal-hal kecil yang membuat tiap budaya istimewa.',
+            },
+            {
+                number: '05',
+                title: 'Jelajahi kehidupan lokal',
+                description:
+                    'Temukan tempat favorit, festival musiman, dan sudut baru Kansai bersama.',
+            },
+            {
+                number: '06',
+                title: 'Dapatkan dukungan',
+                description:
+                    'Bangun lingkaran teman untuk berbagi saran, semangat, dan sambutan hangat.',
+            },
         ],
     },
     gallery: {
         eyebrow: 'Momen kecil khas Osaka',
         title: 'Rencana terbaik dimulai dari “ikimashou!”',
         description:
-            'Meja bahasa, jalan-jalan di sekitar kota, makanan bersama, dan obrolan hangat di antaranya.',
+            'Foto stok ilustrasi untuk pratinjau ini—bukan dokumentasi acara OJIC. Ganti dengan foto komunitas berizin sebelum publikasi.',
         items: [
             { alt: 'Teman-teman menikmati acara komunitas', label: 'Malam komunitas' },
             { alt: 'Suasana lingkungan Jepang untuk dijelajahi', label: 'Jalan-jalan Kansai' },
@@ -162,7 +193,7 @@ export default {
         title: 'Yuk, bertemu di Osaka.',
         description:
             'Contoh daftar temu komunitas untuk keperluan layout. Detail acara dan pendaftaran belum aktif.',
-        details: 'Detail acara',
+        preview: 'Contoh acara · RSVP belum dibuka',
         items: [
             {
                 month: 'DES',
@@ -188,7 +219,7 @@ export default {
         eyebrow: 'Orang-orang di balik OJIC',
         title: 'Tetangga saling membantu merasa diterima.',
         description:
-            'Contoh profil relawan. Tim lokal kami menyatukan perspektif Jepang dan Indonesia.',
+            'Contoh profil relawan dan potret stok ilustrasi. Ganti dengan detail tim terverifikasi dan foto yang telah mendapat izin.',
         members: [
             { name: 'Aiko Tanaka', role: 'Koordinator komunitas Osaka' },
             { name: 'Rizky Pratama', role: 'Komunitas Indonesia' },

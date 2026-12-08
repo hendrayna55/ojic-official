@@ -9,12 +9,6 @@ import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { useEffect } from 'react';
 
-const inputClassName =
-    '!block !w-full !rounded-xl !border-blue-100 !bg-blue-50/50 !px-4 !py-3 !text-sm !text-slate-900 !shadow-none placeholder:!text-slate-400 focus:!border-blue-500 focus:!ring-4 focus:!ring-blue-500/10 dark:!border-slate-700 dark:!bg-[#0d1d35] dark:!text-slate-100 dark:placeholder:!text-slate-500 dark:focus:!border-blue-400 dark:focus:!ring-blue-400/10';
-
-const buttonClassName =
-    '!w-full !justify-center !rounded-xl !bg-gradient-to-r !from-blue-600 !to-cyan-500 !px-5 !py-3.5 !text-sm !font-semibold !normal-case !tracking-normal !shadow-[0_10px_24px_rgba(37,99,235,0.24)] hover:!from-blue-700 hover:!to-cyan-600 focus:!ring-blue-400/50 dark:!from-blue-500 dark:!to-cyan-400 dark:!text-white';
-
 export default function Login({ status, canResetPassword }) {
     const { showAlert } = useAlert();
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -41,30 +35,34 @@ export default function Login({ status, canResetPassword }) {
         <GuestLayout>
             <Head title="Masuk" />
 
-            <div className="mb-8">
-                <h2 className="text-3xl font-semibold tracking-[-0.035em] text-slate-900 dark:text-white sm:text-[2.1rem]">
+            <div className="auth-intro">
+                <h1 className="auth-title">
                     Selamat datang kembali.
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">
+                </h1>
+                <p className="auth-description">
                     Masuk untuk melanjutkan aktivitas Anda.
                 </p>
             </div>
 
-            <form onSubmit={submit} className="space-y-5">
+            <form onSubmit={submit} className="auth-form">
                 <div>
                     <InputLabel
                         htmlFor="login"
                         value="Email atau username"
-                        className="!text-sm !font-semibold !text-slate-700 dark:!text-slate-300"
+                        className="auth-label"
                     />
                     <TextInput
                         id="login"
                         type="text"
                         name="login"
                         value={data.login}
-                        className={`mt-2 ${inputClassName}`}
+                        className="auth-input"
                         autoComplete="username"
                         placeholder="nama@email.com atau username"
+                        required
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
                         aria-invalid={Boolean(errors.login)}
                         aria-describedby={errors.login ? 'login-error' : undefined}
                         onChange={(e) => setData('login', e.target.value)}
@@ -72,7 +70,7 @@ export default function Login({ status, canResetPassword }) {
                     <InputError
                         id="login-error"
                         message={errors.login}
-                        className="mt-2"
+                        className="auth-error"
                     />
                 </div>
 
@@ -81,12 +79,12 @@ export default function Login({ status, canResetPassword }) {
                         <InputLabel
                             htmlFor="password"
                             value="Kata sandi"
-                            className="!text-sm !font-semibold !text-slate-700 dark:!text-slate-300"
+                            className="auth-label"
                         />
                         {canResetPassword && (
                             <Link
                                 href={route('password.request')}
-                                className="rounded-md text-sm font-medium text-blue-700 transition hover:text-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-300 dark:hover:text-blue-200"
+                                className="auth-link"
                             >
                                 Lupa kata sandi?
                             </Link>
@@ -96,10 +94,10 @@ export default function Login({ status, canResetPassword }) {
                         id="password"
                         name="password"
                         value={data.password}
-                        className={inputClassName}
-                        wrapperClassName="mt-2"
+                        className="auth-input"
                         autoComplete="current-password"
                         placeholder="Masukkan kata sandi"
+                        required
                         aria-invalid={Boolean(errors.password)}
                         aria-describedby={
                             errors.password ? 'password-error' : undefined
@@ -109,45 +107,43 @@ export default function Login({ status, canResetPassword }) {
                     <InputError
                         id="password-error"
                         message={errors.password}
-                        className="mt-2"
+                        className="auth-error"
                     />
                 </div>
 
-                <div className="flex items-center pt-1">
+                <div className="flex items-center">
                     <Checkbox
                         id="remember"
                         name="remember"
                         checked={data.remember}
-                        className="!h-4 !w-4 !rounded !border-blue-200 !text-blue-600 focus:!ring-blue-500 dark:!border-slate-600 dark:!bg-slate-800 dark:focus:!ring-blue-400"
+                        className="auth-checkbox"
                         onChange={(e) =>
                             setData('remember', e.target.checked)
                         }
                     />
                     <label
                         htmlFor="remember"
-                        className="ms-2 text-sm text-slate-600 dark:text-slate-400"
+                        className="ms-2 text-sm"
                     >
                         Ingat saya
                     </label>
                 </div>
 
                 <PrimaryButton
-                    className={buttonClassName}
+                    className="auth-submit"
                     disabled={processing}
                 >
                     {processing ? 'Sedang masuk...' : 'Masuk'}
                 </PrimaryButton>
             </form>
 
-            <div className="my-7 flex items-center gap-4 text-xs text-slate-400 dark:text-slate-500">
-                <span className="h-px flex-1 bg-blue-100 dark:bg-slate-700" />
+            <div className="auth-divider">
                 <span>atau lanjutkan dengan</span>
-                <span className="h-px flex-1 bg-blue-100 dark:bg-slate-700" />
             </div>
 
             <a
                 href={route('socialite.redirect')}
-                className="inline-flex w-full items-center justify-center gap-3 rounded-xl border border-blue-100 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-[0_4px_14px_rgba(24,62,120,0.05)] transition hover:border-blue-200 hover:bg-blue-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:focus-visible:ring-offset-slate-950"
+                className="auth-provider-button"
             >
                 <svg
                     aria-hidden="true"
@@ -174,11 +170,11 @@ export default function Login({ status, canResetPassword }) {
                 Lanjutkan dengan Google
             </a>
 
-            <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            <p className="auth-secondary-copy">
                 Belum punya akun?{' '}
                 <Link
                     href={route('register')}
-                    className="font-semibold text-blue-700 hover:text-blue-900 focus:outline-none focus-visible:underline dark:text-blue-300 dark:hover:text-blue-200"
+                    className="auth-link"
                 >
                     Daftar sekarang
                 </Link>

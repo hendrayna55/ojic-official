@@ -7,15 +7,19 @@ export default {
     meta: {
         title: 'OJIC | Osaka Japan Indonesia Community',
         description:
-            'Meet your people in Osaka. OJIC brings Japanese and Indonesian neighbors together through language, local culture, and friendship.',
+            'Meet your people in Osaka. OJIC welcomes Japanese, Indonesian, and Southeast Asian neighbors through language, local culture, and friendship.',
     },
     nav: {
         about: 'Our community',
-        benefits: 'Why OJIC',
+        benefits: 'Activities',
         stories: 'Moments',
-        events: 'Meetups',
+        events: 'Events',
+        community: 'Community',
         faq: 'FAQ',
-        join: 'Say hello',
+        login: 'Login',
+        register: 'Register',
+        menu: 'Menu',
+        closeMenu: 'Close menu',
         language: 'Choose language',
         mainLabel: 'Main navigation',
         moreLabel: 'More navigation',
@@ -30,42 +34,27 @@ export default {
         after: '',
         description:
             'Meet Japanese and Indonesian neighbors in Osaka through language, local tips, and good company.',
+        eventsCta: 'Explore events',
         prompt: 'What sounds like your kind of first meetup?',
-        communityNote: 'Rooted in Osaka. Open to everyone.',
-        secondary: 'What is OJIC?',
-        location: 'Namba, Osaka · Japan',
-        photoKicker: 'Imagine your Osaka story here',
         experienceAnnouncement: 'Selected',
         experiences: [
             {
                 label: 'Talk over tea',
-                title: 'Start with a hello.',
                 description:
                     'Practice Japanese, Indonesian, or English—no fluency or perfect intro needed.',
-                action: 'Language meetups',
-                href: '#events',
                 imageAlt: 'Friends sharing an easygoing conversation together',
-                imageCaption: 'A table with room for every language.',
             },
             {
                 label: 'Taste local flavors',
-                title: 'Let Osaka’s flavors lead.',
                 description:
                     'Try a local favorite and hear the story behind a neighborhood tip.',
-                action: 'Food & culture',
-                href: '#stories',
                 imageAlt: 'A lively Japanese neighborhood ready to explore',
-                imageCaption: 'The fastest way to feel local? Share a table.',
             },
             {
                 label: 'Explore Osaka',
-                title: 'Explore beyond the guidebook.',
                 description:
                     'Find a festival, side street, or favorite shop with a new friend.',
-                action: 'Meet OJIC',
-                href: '#about',
                 imageAlt: 'A bright Japanese city after dark',
-                imageCaption: 'Little neighborhood finds are better together.',
             },
         ],
     },
@@ -73,12 +62,36 @@ export default {
         eyebrow: 'Our home is Osaka',
         title: 'A little Osaka. A lot of connection.',
         description:
-            'OJIC means Osaka Japan Indonesia Community. We bring together Indonesians living in or visiting Osaka, Japanese neighbors curious about Indonesia, and anyone who wants to feel more at home in Kansai.',
+            'OJIC means Osaka Japan Indonesia Community. We bring together Indonesians living in or visiting Osaka, Japanese neighbors curious about Indonesia, Southeast Asian friends, and anyone who wants to feel more at home in Kansai.',
         secondary:
             'From a first konnichiwa to a shared plate of takoyaki, our community makes cross-cultural friendship feel natural, local, and welcoming.',
+        missionLabel: 'Our mission',
+        mission:
+            'Make cultural exchange easy to begin through everyday life, shared interests, and friendships in Osaka.',
+        visionLabel: 'Our vision',
+        vision:
+            'An Osaka where Japanese, Indonesian, and Southeast Asian neighbors all have a place to belong.',
+        valuesHeading: 'The spirit we share',
+        values: [
+            {
+                title: 'Harmony · 和',
+                description:
+                    'Different languages and backgrounds can make one welcoming community.',
+            },
+            {
+                title: 'Stay curious',
+                description:
+                    'We learn from one another with openness, respect, and a sense of fun.',
+            },
+            {
+                title: 'Rooted in Osaka',
+                description:
+                    'Local places and everyday moments are where lasting connections begin.',
+            },
+        ],
         note: 'Local roots. Open doors.',
         imageAlt: 'Friends gathering and sharing a meal',
-        imageCaption: 'Friends, food & everyday Osaka',
+        imageCaption: 'Illustrative image · friends, food & Osaka',
         stamp: 'Osaka',
         stampSub: 'おおきに!',
     },
@@ -118,13 +131,31 @@ export default {
                 description:
                     'Meet the people you can explore the city with, celebrate together, and cheer on across cultures.',
             },
+            {
+                number: '04',
+                title: 'Understand one another',
+                description:
+                    'Discover traditions, perspectives, and the small details that make each culture special.',
+            },
+            {
+                number: '05',
+                title: 'Explore local life',
+                description:
+                    'Find neighborhood favorites, seasonal festivals, and new corners of Kansai together.',
+            },
+            {
+                number: '06',
+                title: 'Feel supported',
+                description:
+                    'Build a circle of people who can share advice, encouragement, and a warm welcome.',
+            },
         ],
     },
     gallery: {
         eyebrow: 'Little moments, Osaka-made',
         title: 'The best plans start with “ikimashou!”',
         description:
-            'Language tables, neighborhood walks, shared plates, and the good conversations in between.',
+            'Illustrative stock photos for this preview—not OJIC event documentation. Replace with community photos used with permission.',
         items: [
             { alt: 'Friends enjoying a community get-together', label: 'Community night' },
             { alt: 'A Japanese neighborhood ready to explore', label: 'Kansai city walk' },
@@ -162,7 +193,7 @@ export default {
         title: 'Let’s meet somewhere in Osaka.',
         description:
             'Sample meetup listings for layout purposes. Event details and registration are not live yet.',
-        details: 'Meetup details',
+        preview: 'Sample event · RSVP not open',
         items: [
             {
                 month: 'DEC',
@@ -188,7 +219,7 @@ export default {
         eyebrow: 'The people behind OJIC',
         title: 'Neighbors helping neighbors feel welcome.',
         description:
-            'Sample volunteer profiles. Our local team brings Japanese and Indonesian perspectives together.',
+            'Sample volunteer profiles and illustrative stock portraits. Replace them with verified team details and approved photos.',
         members: [
             { name: 'Aiko Tanaka', role: 'Osaka community lead' },
             { name: 'Rizky Pratama', role: 'Indonesia community' },

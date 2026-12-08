@@ -47,73 +47,47 @@ export default function HeroSection() {
                         ]}
                     />
                     <p className="hero-description">{copy.hero.description}</p>
+                    <div className="hero-actions">
+                        <a className="button button-red" href="#events">
+                            {copy.hero.eventsCta}
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
                 </div>
 
                 <div className="hero-visual">
                     <figure className="hero-story-card">
-                        <div className="hero-photo-wrap">
-                            <AnimatePresence initial={false} mode="wait">
-                                <motion.img
-                                    key={activeImage}
-                                    alt={activeExperience.imageAlt}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    className="hero-photo"
-                                    exit={
-                                        shouldReduceMotion
-                                            ? undefined
-                                            : { opacity: 0 }
-                                    }
-                                    fetchpriority={
-                                        activeExperienceIndex === 0
-                                            ? 'high'
-                                            : undefined
-                                    }
-                                    height="1000"
-                                    initial={
-                                        shouldReduceMotion ||
-                                        activeExperienceIndex === 0
-                                            ? false
-                                            : { opacity: 0, scale: 1.025 }
-                                    }
-                                    src={activeImage}
-                                    transition={{
-                                        duration: shouldReduceMotion ? 0 : 0.3,
-                                        ease: 'easeOut',
-                                    }}
-                                    width="1000"
-                                />
-                            </AnimatePresence>
-                            <div
-                                aria-hidden="true"
-                                className="hero-photo-wash"
+                        <AnimatePresence initial={false} mode="wait">
+                            <motion.img
+                                key={activeImage}
+                                alt={activeExperience.imageAlt}
+                                animate={{ opacity: 1, scale: 1 }}
+                                className="hero-photo"
+                                exit={
+                                    shouldReduceMotion
+                                        ? undefined
+                                        : { opacity: 0 }
+                                }
+                                fetchpriority={
+                                    activeExperienceIndex === 0
+                                        ? 'high'
+                                        : undefined
+                                }
+                                height="1000"
+                                initial={
+                                    shouldReduceMotion ||
+                                    activeExperienceIndex === 0
+                                        ? false
+                                        : { opacity: 0, scale: 1.025 }
+                                }
+                                src={activeImage}
+                                transition={{
+                                    duration: shouldReduceMotion ? 0 : 0.3,
+                                    ease: 'easeOut',
+                                }}
+                                width="1000"
                             />
-                            <div className="hero-stage-top">
-                                <span className="location-chip">
-                                    <span
-                                        aria-hidden="true"
-                                        className="location-dot"
-                                    />
-                                    {copy.hero.location}
-                                </span>
-                                <span
-                                    aria-hidden="true"
-                                    className="hero-stage-count"
-                                >
-                                    {String(activeExperienceIndex + 1).padStart(
-                                        2,
-                                        '0',
-                                    )}
-                                    <span>/</span>
-                                    {String(
-                                        copy.hero.experiences.length,
-                                    ).padStart(2, '0')}
-                                </span>
-                            </div>
-                            <div className="hero-story-caption">
-                                <span>{copy.hero.photoKicker}</span>
-                                <strong>{activeExperience.imageCaption}</strong>
-                            </div>
-                        </div>
+                        </AnimatePresence>
                     </figure>
                 </div>
 
@@ -164,60 +138,13 @@ export default function HeroSection() {
                             )}
                         </div>
                     </fieldset>
-                    <div className="hero-experience-detail">
-                        <AnimatePresence initial={false} mode="wait">
-                            <motion.div
-                                key={activeExperienceIndex}
-                                animate={{ opacity: 1, y: 0 }}
-                                className="hero-experience-copy"
-                                exit={
-                                    shouldReduceMotion
-                                        ? undefined
-                                        : { opacity: 0, y: -4 }
-                                }
-                                initial={
-                                    shouldReduceMotion
-                                        ? false
-                                        : { opacity: 0, y: 6 }
-                                }
-                                transition={{
-                                    duration: shouldReduceMotion ? 0 : 0.2,
-                                    ease: 'easeOut',
-                                }}
-                            >
-                                <strong className="hero-experience-title">
-                                    {activeExperience.title}
-                                </strong>
-                                <p className="hero-experience-description">
-                                    {activeExperience.description}
-                                </p>
-                            </motion.div>
-                        </AnimatePresence>
-                    </div>
-                    <div className="hero-actions">
-                        <a
-                            className="button button-red"
-                            href={activeExperience.href}
-                        >
-                            {activeExperience.action}
-                            <span aria-hidden="true">↗</span>
-                        </a>
-                        <a className="text-link" href="#about">
-                            {copy.hero.secondary}
-                            <span aria-hidden="true">↓</span>
-                        </a>
-                    </div>
-                    <p className="hero-community-note">
-                        <strong aria-hidden="true">大阪</strong>
-                        <span>{copy.hero.communityNote}</span>
-                    </p>
                     <span
                         aria-atomic="true"
                         aria-live="polite"
                         className="sr-only"
                     >
                         {hasChangedExperience &&
-                            `${copy.hero.experienceAnnouncement}: ${activeExperience.label}. ${activeExperience.title} ${activeExperience.description}`}
+                            `${copy.hero.experienceAnnouncement}: ${activeExperience.label}. ${activeExperience.description}`}
                     </span>
                 </div>
             </div>

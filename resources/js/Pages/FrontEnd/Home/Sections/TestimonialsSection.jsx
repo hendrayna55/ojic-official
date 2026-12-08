@@ -26,7 +26,13 @@ export default function TestimonialsSection() {
                             </span>
                             <blockquote>{item.quote}</blockquote>
                             <div className="testimonial-person">
-                                <img alt="" loading="lazy" src={memberImages[index]} />
+                                <img
+                                    alt=""
+                                    height="42"
+                                    loading="lazy"
+                                    src={memberImages[index]}
+                                    width="42"
+                                />
                                 <div>
                                     <p>{item.name}</p>
                                     <span>{item.detail}</span>

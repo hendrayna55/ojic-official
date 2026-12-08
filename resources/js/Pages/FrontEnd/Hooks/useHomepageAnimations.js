@@ -16,7 +16,7 @@ export default function useHomepageAnimations(language) {
 
                 gsap.from(words, {
                     autoAlpha: 0,
-                    yPercent: 70,
+                    yPercent: 40,
                     duration: 0.7,
                     stagger: 0.045,
                     ease: 'power3.out',

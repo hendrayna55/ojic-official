@@ -24,6 +24,9 @@ export default function Welcome() {
         <FrontEndLayout>
             <Head title={copy.meta.title}>
                 <meta name="description" content={copy.meta.description} />
+                <meta property="og:title" content={copy.meta.title} />
+                <meta property="og:description" content={copy.meta.description} />
+                <meta property="og:type" content="website" />
             </Head>
             <main id="main-content">
                 <HeroSection />

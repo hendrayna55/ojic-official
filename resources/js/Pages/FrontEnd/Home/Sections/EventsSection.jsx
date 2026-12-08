@@ -33,10 +33,9 @@ export default function EventsSection() {
                                     <span aria-hidden="true">·</span> {item.time}
                                 </p>
                             </div>
-                            <a className="button button-outline" href="#join">
-                                {copy.events.details}
-                                <span aria-hidden="true">↗</span>
-                            </a>
+                            <span className="event-preview">
+                                {copy.events.preview}
+                            </span>
                         </RevealCard>
                     ))}
                 </div>

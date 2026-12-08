@@ -24,71 +24,107 @@ export default function ResetPassword({ token, email }) {
 
     return (
         <GuestLayout>
-            <Head title="Reset Password" />
+            <Head title="Atur ulang kata sandi" />
 
-            <form onSubmit={submit}>
+            <div className="auth-intro">
+                <h1 className="auth-title">Buat kata sandi baru.</h1>
+                <p className="auth-description">
+                    Pilih kata sandi baru untuk melanjutkan ke akun Anda.
+                </p>
+            </div>
+
+            <form className="auth-form" onSubmit={submit}>
                 <div>
-                    <InputLabel htmlFor="email" value="Email" />
+                    <InputLabel
+                        className="auth-label"
+                        htmlFor="email"
+                        value="Email"
+                    />
 
                     <TextInput
                         id="email"
                         type="email"
                         name="email"
                         value={data.email}
-                        className="mt-1 block w-full"
+                        className="auth-input"
                         autoComplete="username"
+                        required
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? 'email-error' : undefined}
                         onChange={(e) => setData('email', e.target.value)}
                     />
 
-                    <InputError message={errors.email} className="mt-2" />
+                    <InputError
+                        id="email-error"
+                        message={errors.email}
+                        className="auth-error"
+                    />
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="password" value="Password" />
+                <div>
+                    <InputLabel
+                        className="auth-label"
+                        htmlFor="password"
+                        value="Kata sandi baru"
+                    />
 
                     <PasswordInput
                         id="password"
                         name="password"
                         value={data.password}
-                        className="block w-full"
-                        wrapperClassName="mt-1"
+                        className="auth-input"
                         autoComplete="new-password"
-                        isFocused={true}
+                        required
+                        isFocused
+                        aria-invalid={Boolean(errors.password)}
+                        aria-describedby={
+                            errors.password ? 'password-error' : undefined
+                        }
                         onChange={(e) => setData('password', e.target.value)}
                     />
 
-                    <InputError message={errors.password} className="mt-2" />
+                    <InputError
+                        id="password-error"
+                        message={errors.password}
+                        className="auth-error"
+                    />
                 </div>
 
-                <div className="mt-4">
+                <div>
                     <InputLabel
+                        className="auth-label"
                         htmlFor="password_confirmation"
-                        value="Confirm Password"
+                        value="Konfirmasi kata sandi"
                     />
 
                     <PasswordInput
                         id="password_confirmation"
                         name="password_confirmation"
                         value={data.password_confirmation}
-                        className="block w-full"
-                        wrapperClassName="mt-1"
+                        className="auth-input"
                         autoComplete="new-password"
+                        required
+                        aria-invalid={Boolean(errors.password_confirmation)}
+                        aria-describedby={
+                            errors.password_confirmation
+                                ? 'password-confirmation-error'
+                                : undefined
+                        }
                         onChange={(e) =>
                             setData('password_confirmation', e.target.value)
                         }
                     />
 
                     <InputError
+                        id="password-confirmation-error"
                         message={errors.password_confirmation}
-                        className="mt-2"
+                        className="auth-error"
                     />
                 </div>
 
-                <div className="mt-4 flex items-center justify-end">
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        Reset Password
-                    </PrimaryButton>
-                </div>
+                <PrimaryButton className="auth-submit" disabled={processing}>
+                    {processing ? 'Menyimpan...' : 'Simpan kata sandi baru'}
+                </PrimaryButton>
             </form>
         </GuestLayout>
     );

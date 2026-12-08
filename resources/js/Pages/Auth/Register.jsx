@@ -6,14 +6,6 @@ import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 
-const inputClassName =
-    '!block !w-full !rounded-xl !border-blue-100 !bg-blue-50/50 !px-4 !py-3 !text-sm !text-slate-900 !shadow-none placeholder:!text-slate-400 focus:!border-blue-500 focus:!ring-4 focus:!ring-blue-500/10 dark:!border-slate-700 dark:!bg-[#0d1d35] dark:!text-slate-100 dark:placeholder:!text-slate-500 dark:focus:!border-blue-400 dark:focus:!ring-blue-400/10';
-
-const spacedInputClassName = `mt-2 ${inputClassName}`;
-
-const buttonClassName =
-    '!w-full !justify-center !rounded-xl !bg-gradient-to-r !from-blue-600 !to-cyan-500 !px-5 !py-3.5 !text-sm !font-semibold !normal-case !tracking-normal !shadow-[0_10px_24px_rgba(37,99,235,0.24)] hover:!from-blue-700 hover:!to-cyan-600 focus:!ring-blue-400/50 dark:!from-blue-500 dark:!to-cyan-400 dark:!text-white';
-
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
         first_name: '',
@@ -36,28 +28,28 @@ export default function Register() {
         <GuestLayout>
             <Head title="Daftar" />
 
-            <div className="mb-6">
-                <h2 className="text-3xl font-semibold tracking-[-0.035em] text-slate-900 dark:text-white sm:text-[2.1rem]">
+            <div className="auth-intro">
+                <h1 className="auth-title">
                     Buat akun baru.
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">
+                </h1>
+                <p className="auth-description">
                     Isi beberapa detail, lalu Anda siap memulai.
                 </p>
             </div>
 
-            <form onSubmit={submit} className="space-y-3">
+            <form onSubmit={submit} className="auth-form">
                 <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                         <InputLabel
                             htmlFor="first_name"
                             value="Nama depan"
-                            className="!text-sm !font-semibold !text-slate-700 dark:!text-slate-300"
+                            className="auth-label"
                         />
                         <TextInput
                             id="first_name"
                             name="first_name"
                             value={data.first_name}
-                            className={spacedInputClassName}
+                            className="auth-input"
                             autoComplete="given-name"
                             placeholder="Nama depan"
                             required
@@ -72,7 +64,7 @@ export default function Register() {
                         <InputError
                             id="first-name-error"
                             message={errors.first_name}
-                            className="mt-2"
+                            className="auth-error"
                         />
                     </div>
 
@@ -80,13 +72,13 @@ export default function Register() {
                         <InputLabel
                             htmlFor="last_name"
                             value="Nama belakang"
-                            className="!text-sm !font-semibold !text-slate-700 dark:!text-slate-300"
+                            className="auth-label"
                         />
                         <TextInput
                             id="last_name"
                             name="last_name"
                             value={data.last_name}
-                            className={spacedInputClassName}
+                            className="auth-input"
                             autoComplete="family-name"
                             placeholder="Nama belakang"
                             aria-invalid={Boolean(errors.last_name)}
@@ -100,7 +92,7 @@ export default function Register() {
                         <InputError
                             id="last-name-error"
                             message={errors.last_name}
-                            className="mt-2"
+                            className="auth-error"
                         />
                     </div>
                 </div>
@@ -109,16 +101,19 @@ export default function Register() {
                     <InputLabel
                         htmlFor="username"
                         value="Username"
-                        className="!text-sm !font-semibold !text-slate-700 dark:!text-slate-300"
+                        className="auth-label"
                     />
                     <TextInput
                         id="username"
                         name="username"
                         value={data.username}
-                        className={spacedInputClassName}
+                        className="auth-input"
                         autoComplete="username"
                         placeholder="Pilih username"
                         required
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
                         aria-invalid={Boolean(errors.username)}
                         aria-describedby={
                             errors.username ? 'username-error' : undefined
@@ -128,7 +123,7 @@ export default function Register() {
                     <InputError
                         id="username-error"
                         message={errors.username}
-                        className="mt-2"
+                        className="auth-error"
                     />
                 </div>
 
@@ -136,14 +131,14 @@ export default function Register() {
                     <InputLabel
                         htmlFor="email"
                         value="Email"
-                        className="!text-sm !font-semibold !text-slate-700 dark:!text-slate-300"
+                        className="auth-label"
                     />
                     <TextInput
                         id="email"
                         type="email"
                         name="email"
                         value={data.email}
-                        className={spacedInputClassName}
+                        className="auth-input"
                         autoComplete="email"
                         placeholder="nama@email.com"
                         required
@@ -154,7 +149,7 @@ export default function Register() {
                     <InputError
                         id="email-error"
                         message={errors.email}
-                        className="mt-2"
+                        className="auth-error"
                     />
                 </div>
 
@@ -163,14 +158,13 @@ export default function Register() {
                         <InputLabel
                             htmlFor="password"
                             value="Kata sandi"
-                            className="!text-sm !font-semibold !text-slate-700 dark:!text-slate-300"
+                            className="auth-label"
                         />
                         <PasswordInput
                             id="password"
                             name="password"
                             value={data.password}
-                            className={inputClassName}
-                            wrapperClassName="mt-2"
+                            className="auth-input"
                             autoComplete="new-password"
                             placeholder="Buat kata sandi"
                             required
@@ -183,21 +177,20 @@ export default function Register() {
                         <InputError
                             id="password-error"
                             message={errors.password}
-                            className="mt-2"
+                            className="auth-error"
                         />
                     </div>
                     <div>
                         <InputLabel
                             htmlFor="password_confirmation"
                             value="Ulangi kata sandi"
-                            className="!text-sm !font-semibold !text-slate-700 dark:!text-slate-300"
+                            className="auth-label"
                         />
                         <PasswordInput
                             id="password_confirmation"
                             name="password_confirmation"
                             value={data.password_confirmation}
-                            className={inputClassName}
-                            wrapperClassName="mt-2"
+                            className="auth-input"
                             autoComplete="new-password"
                             placeholder="Ulangi kata sandi"
                             required
@@ -216,24 +209,24 @@ export default function Register() {
                         <InputError
                             id="password-confirmation-error"
                             message={errors.password_confirmation}
-                            className="mt-2"
+                            className="auth-error"
                         />
                     </div>
                 </div>
 
                 <PrimaryButton
-                    className={buttonClassName}
+                    className="auth-submit"
                     disabled={processing}
                 >
                     {processing ? 'Sedang membuat akun...' : 'Buat akun'}
                 </PrimaryButton>
             </form>
 
-            <p className="mt-7 text-center text-sm text-slate-500 dark:text-slate-400">
+            <p className="auth-secondary-copy">
                 Sudah punya akun?{' '}
                 <Link
                     href={route('login')}
-                    className="font-semibold text-blue-700 hover:text-blue-900 focus:outline-none focus-visible:underline dark:text-blue-300 dark:hover:text-blue-200"
+                    className="auth-link"
                 >
                     Masuk
                 </Link>

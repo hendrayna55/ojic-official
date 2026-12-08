@@ -23,8 +23,7 @@ export default forwardRef(function PasswordInput(
                 onClick={() => setIsVisible((visible) => !visible)}
                 aria-label={toggleLabel}
                 aria-pressed={isVisible}
-                title={toggleLabel}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-slate-400 transition hover:text-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-500 dark:hover:text-blue-300"
+                className="auth-password-toggle absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1.5 transition focus:outline-none"
             >
                 <svg
                     aria-hidden="true"

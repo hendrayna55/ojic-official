@@ -7,7 +7,11 @@ export default function TeamSection() {
     const { copy } = useLanguage();
 
     return (
-        <section aria-labelledby="team-heading" className="section team-section">
+        <section
+            aria-labelledby="team-heading"
+            className="section team-section"
+            id="team"
+        >
             <div className="content-width">
                 <SectionHeading
                     centered
@@ -21,8 +25,10 @@ export default function TeamSection() {
                         <RevealCard className="team-card" key={member.name}>
                             <img
                                 alt=""
+                                height="500"
                                 loading="lazy"
                                 src={teamImages[index]}
+                                width="420"
                             />
                             <h3>{member.name}</h3>
                             <p>{member.role}</p>

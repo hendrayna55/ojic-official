@@ -25,7 +25,14 @@ export default function GallerySection() {
                             className={`gallery-card gallery-card-${index + 1}`}
                             key={item.label}
                         >
-                            <img alt={item.alt} loading="lazy" src={galleryImages[index]} />
+                            <img
+                                alt={item.alt}
+                                height="900"
+                                loading="lazy"
+                                sizes="(max-width: 700px) 100vw, 50vw"
+                                src={galleryImages[index]}
+                                width="1000"
+                            />
                             <div className="gallery-caption">
                                 <span>{item.label}</span>
                                 <span aria-hidden="true">↗</span>

@@ -20,35 +20,48 @@ export default function ConfirmPassword() {
 
     return (
         <GuestLayout>
-            <Head title="Confirm Password" />
+            <Head title="Konfirmasi kata sandi" />
 
-            <div className="mb-4 text-sm text-gray-600 dark:text-gray-400">
-                This is a secure area of the application. Please confirm your
-                password before continuing.
+            <div className="auth-intro">
+                <h1 className="auth-title">Konfirmasi kata sandi.</h1>
+                <p className="auth-description">
+                    Area ini dilindungi. Masukkan kata sandi untuk melanjutkan.
+                </p>
             </div>
 
-            <form onSubmit={submit}>
-                <div className="mt-4">
-                    <InputLabel htmlFor="password" value="Password" />
+            <form className="auth-form" onSubmit={submit}>
+                <div>
+                    <InputLabel
+                        className="auth-label"
+                        htmlFor="password"
+                        value="Kata sandi"
+                    />
 
                     <PasswordInput
                         id="password"
                         name="password"
                         value={data.password}
-                        className="block w-full"
-                        wrapperClassName="mt-1"
-                        isFocused={true}
+                        className="auth-input"
+                        autoComplete="current-password"
+                        required
+                        isFocused
+                        aria-invalid={Boolean(errors.password)}
+                        aria-describedby={
+                            errors.password ? 'password-error' : undefined
+                        }
                         onChange={(e) => setData('password', e.target.value)}
                     />
 
-                    <InputError message={errors.password} className="mt-2" />
+                    <InputError
+                        id="password-error"
+                        message={errors.password}
+                        className="auth-error"
+                    />
                 </div>
 
-                <div className="mt-4 flex items-center justify-end">
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        Confirm
-                    </PrimaryButton>
-                </div>
+                <PrimaryButton className="auth-submit" disabled={processing}>
+                    {processing ? 'Memeriksa...' : 'Konfirmasi'}
+                </PrimaryButton>
             </form>
         </GuestLayout>
     );

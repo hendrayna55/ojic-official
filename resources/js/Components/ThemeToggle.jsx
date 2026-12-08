@@ -29,7 +29,7 @@ export default function ThemeToggle({ position = 'bottom-right' }) {
                     ? copy.themeToggle.toDark
                     : copy.themeToggle.toLight
             }
-            className={`fixed z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-blue-100 bg-white/95 text-slate-700 shadow-[0_8px_24px_rgba(27,74,145,0.16)] backdrop-blur transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-200 dark:focus:ring-offset-slate-950 ${positionClassName}`}
+            className={`fixed z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-100 bg-cream-50/95 text-brand-800 shadow-md backdrop-blur transition hover:bg-blush-200 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2 focus:ring-offset-cream-100 dark:border-stone-700 dark:bg-stone-900/95 dark:text-cream-50 dark:focus:ring-offset-stone-950 ${positionClassName}`}
         >
             <svg
                 aria-hidden="true"

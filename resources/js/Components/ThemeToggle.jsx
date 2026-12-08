@@ -1,5 +1,5 @@
 import { useTheme } from '@/Contexts/ThemeContext';
-import { useLanguage } from '@/Pages/FrontEnd/Contexts/LanguageContext';
+import { useLanguage } from '@/Contexts/LanguageContext';
 
 const positionClasses = {
     'top-left': 'left-4 top-4',

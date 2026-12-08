@@ -7,14 +7,15 @@ import { createRoot } from 'react-dom/client';
 import AlertViewport from './Components/AlertViewport';
 import ThemeToggle from './Components/ThemeToggle';
 import { AlertProvider } from './Contexts/AlertContext';
+import { LanguageProvider } from './Contexts/LanguageContext';
 import { ThemeProvider } from './Contexts/ThemeContext';
-import { LanguageProvider } from './Pages/FrontEnd/Contexts/LanguageContext';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 const pages = import.meta.glob([
     './Pages/**/*.jsx',
-    '!./Pages/FrontEnd/Contexts/**/*.jsx',
-    '!./Pages/FrontEnd/**/components/**/*.jsx',
+    '!./Pages/**/Components/**/*.jsx',
+    '!./Pages/**/Sections/**/*.jsx',
+    '!./Pages/**/Partials/**/*.jsx',
 ]);
 
 createInertiaApp({

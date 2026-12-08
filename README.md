@@ -29,11 +29,14 @@ Jalankan Laravel melalui lingkungan PHP yang biasa digunakan project ini. Route 
 ## Struktur halaman
 
 - Page composer: `resources/js/Pages/FrontEnd/Home/Welcome.jsx`
-- Komponen section dan UI bersama: `resources/js/Pages/FrontEnd/Home/components/`
-- Provider bahasa: `resources/js/Pages/FrontEnd/Contexts/LanguageContext.jsx`
-- Copy bahasa Inggris, Indonesia, dan Jepang: `resources/js/Pages/FrontEnd/Home/data/en.js`, `id.js`, dan `ja.js`
-- URL foto contoh bersama: `resources/js/Pages/FrontEnd/Home/data/media.js`
-- Animasi scroll dan reveal: `resources/js/Pages/FrontEnd/Home/hooks/`
+- Layout frontend: `resources/js/Layouts/FrontEndLayout.jsx`
+- Komponen publik bersama: `resources/js/Pages/FrontEnd/Components/`
+- Section halaman utama: `resources/js/Pages/FrontEnd/Home/Sections/`
+- Provider bahasa: `resources/js/Contexts/LanguageContext.jsx`
+- Copy bahasa Inggris, Indonesia, dan Jepang: `resources/js/Data/en.js`, `id.js`, dan `ja.js`
+- URL foto contoh bersama: `resources/js/Data/media.js`
+- Animasi scroll dan reveal: `resources/js/Pages/FrontEnd/Hooks/`
+- Layout dan halaman backend: `resources/js/Layouts/BackEndLayout.jsx` dan `resources/js/Pages/BackEnd/`
 
 Bahasa Inggris menjadi default; pilihan bahasa terakhir disimpan di `localStorage`. Theme light/dark memakai `ThemeContext` yang sudah tersedia. Navbar dan CTA hanya menuju section pada halaman utama.
 

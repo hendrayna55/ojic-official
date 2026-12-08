@@ -41,7 +41,8 @@ Token didefinisikan sebagai custom properties di `resources/css/app.css`. Dark m
 ## Komponen
 
 - `Navigation`: menu anchor, pemilih bahasa, dan layout floating/responsif.
-- Section di `Home/components/`: Hero, About, Stats, Benefits, Gallery, News, Events, Team, Partners, Testimonials, FAQ, Join, dan Footer.
+- `Footer`: footer publik di `FrontEnd/Components/`.
+- Section di `Home/Sections/`: Hero, About, Stats, Benefits, Gallery, News, Events, Team, Partners, Testimonials, FAQ, dan Join.
 - `SectionHeading` dan `AnimatedHeading`: pola heading dan animasi judul saat discroll.
 - `HeroSection`: headline, pilihan pengalaman dengan status tombol terpilih, foto dan deskripsi dinamis, serta pengumuman perubahan untuk pembaca layar.
 - `RevealCard`: animasi masuk/hover menggunakan Motion.

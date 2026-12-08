@@ -16,7 +16,7 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
+    return Inertia::render('BackEnd/Dashboard/Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
     
 Route::prefix('auth')->middleware('auth')->group(function(){
